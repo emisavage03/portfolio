@@ -68,6 +68,10 @@ function mousePressed() {
 
 }
 
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
+
 class GradientCircle {
   constructor(x, y, r0, r1, r2, innerColor, outerColor) {
     this.x = x;

@@ -1,7 +1,9 @@
+/* ------------ basic stuff ------------  */
+
 @font-face {
     font-family: 'Archivo';
     src: url('assets/Archivo.ttf') format('truetype');
-    font-weight: 100 900;
+    font-weight: 300;
 }
 
 :root {
@@ -18,15 +20,12 @@
     color: deeppink;
 }
 
-
 canvas {
     position: fixed;
     top: 0;
     left: 0;
     opacity: 0.5;
     z-index: -1;
-    /* color: oklch(100% 100% 0); */
-    /* display: none; */
 }
 
 body {
@@ -35,179 +34,189 @@ body {
     font-weight: 300;
     font-style: normal;
     cursor: default;
+    overflow: clip;
     /* border: 3px solid orangered; */
 }
 
-h1 {
-    transition: 0.4s color linear;
+h1, h2, h3 {
+    font-weight: 300;
 }
 
-h1:hover {
-    cursor: help;
-}
 
 a {
     color: black;
-    background-color: transparent;
+}
+
+p {
+    margin: 0px;
+    padding: 10%;
+    width: 50%;
+    height: 75%;
+    text-align: justify;
+    transition: all 1s ease;
+    line-height: 95%;
+    font-size: medium;
+}
+
+p a:hover, .center a:hover {
+background-color: var(--accent);
+color: white;
 }
 
 
-.highlight {
-    /* background-color: red; */
-    width: 75%;
-    max-height: 30vh;
-    filter: opacity(0);
-    /* transition: all 1s ease; */
+nav {
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    padding: 5px;
+    height: 50px;
+    align-items: baseline;
+    /* border: 3px dotted pink; */
 }
 
-.highlight:hover {
-    filter: opacity(1);
+nav h1 {
+    margin: 0px;
 }
+
+/* ------------ home page ------------  */
 
 .base {
     display: grid;
+      height: calc(100vh - 16px);
     /* border: 2px dashed violet; */
-    height: calc(100vh - 16px);
 }
 
-.base h2,
-.base a,
-.base p {
+.base * {
     place-self: center;
+    text-wrap: balance;
+}
+
+.base h1 {
+    font-size: xx-large;
+    margin-bottom: 20px;
 }
 
 .base h2 {
     width: min-content;
-    font-weight: 300;
     text-wrap: balance;
-}
-
-.base p {
-    /* border: 2px solid pink; */
-    margin: auto;
-    text-wrap: balance;
-    padding: 10%;
-    width: 40%;
-    height: 80%;
-    align-content: center;
-    text-align: justify;
     transition: all 1s ease;
-    line-height: 95%;
 }
 
-.base p:hover, .base p.aboutHover {
+
+.base p:hover, .base .aboutHover, .base h3 {
     font-size: x-large;
-    width: 80%;
-    line-height: 100%;
+    width: 90%;
+    line-height: 110%;
     transition: all 1s ease;
     cursor: help;
 }
- 
-.two a:hover,
-.four a:hover,
-.six a:hover,
-.eight a:hover,
-.ten a:hover,
-.twelve a:hover,
-.fourteen a:hover,
-.fifteen a:hover {
-    background-color: var(--accent);
+
+/* .base .gradient {
+   background: radial-gradient(circle 150px at center in oklab, var(--innerGrad) 10%, var(--outerGrad), transparent 65%);
+  
 }
 
-a.one,
-a.three,
-a.seven,
-a.eleven,
-a.five,
-a.nine,
-a.thirteen,
-a.fifteen {
+.base2 .gradient {
+   background: radial-gradient(circle at center in oklab, var(--innerGrad) 10%, var(--outerGrad), transparent 60%);
+  
+} */
+
+.base .highlight {
     display: grid;
-    place-items: center;
-    /* border: 2px dashed blue; */
+    max-width: 80%;
+    max-height: 30vh;
+    filter: opacity(0);
 }
 
-.eight {
+.base .highlight:hover {
+    filter: opacity(1);
+}
+
+
+.base h3:hover {
+    font-size: xx-large;
+}
+
+
+.center {
     display: flex;
     flex-direction: column;
-    justify-content: center;
 }
 
-.eight h1 {
-    font-weight: 300;
-    font-size: 350%;
-    margin: 0;
-    margin-bottom: 5%;
-
-}
-
-.eight a {
-    align-self: flex-end;
+.center div, .center h1 {
+    align-self: center;
+    width: min-content;
+    line-height: 1.2;
 }
 
 .look {
-    color: var(--accent);
-    transition: all .4s ease;
+    transform: scale(1.5);
+    transition: all 1s ease;
 }
 
 
 
-
-/* Extra small devices (phones, 600px and down) */
-/* Small devices (portrait tablets and large phones, 600px and up) */
-@media only screen and (min-width: 600px) {
-    body {
-        font-size: 70%;
-    }
-
+/* small breakpoint */
+@media only screen and (max-width: 999px) {
     .highlight {
-        max-height: 20vh;
+        max-height: 15vh;
+        max-width: 28vw;
     }
 
-    .base {
+    .base, .base2 {
         grid-template-columns: repeat(3, 33%);
-        grid-template-rows: repeat(5, 30%);
+        grid-template-rows: repeat(5, 20%);
     }
 
-    .base p:hover {
+    .base p:hover, .base2 p:hover, .base .aboutHover {
         font-size: large;
-
     }
 
 
     .one {
+        /* one */
         grid-column: 1/2;
-        grid-row: 1/2;
+        grid-row: 1/2;  
     }
 
     .two {
+        /* two */
         grid-column: 2/3;
         grid-row: 1/2;
-    }
-
-    .three {
-        grid-column: 3/4;
-        grid-row: 1/2;
-    }
-
-    .four {
-        grid-column: 1/2;
-        grid-row: 2/3;
-    }
-
-    .five {
-        grid-column: 2/3;
-        grid-row: 2/3;
     }
 
     .six {
+        /* three */
+        grid-column: 3/4;
+        grid-row: 1/2;
+    }
+
+    .seven {
+        /* four */
+        grid-column: 1/2;
+        grid-row: 2/3;
+    }
+
+    .eleven {
+        /* five */
+        grid-column: 2/3;
+        grid-row: 2/3;
+    }
+
+    .twelve {
+        /* six */
         grid-column: 3/4;
         grid-row: 2/3;
     }
 
-    .seven {
+    .thirteen {
+        /* seven */
         grid-column: 1/2;
         grid-row: 3/4;
+    }
+
+    .thirteen div, .three div {
+        transform: rotate(90deg);
     }
 
     .eight {
@@ -215,143 +224,134 @@ a.fifteen {
         grid-row: 3/4;
     }
 
-    .nine {
+    .three {
+        /* nine */
         grid-column: 3/4;
         grid-row: 3/4;
-    }
-
-    .ten {
-        grid-column: 1/2;
-        grid-row: 4/5;
-    }
-
-    .eleven {
-        grid-column: 2/3;
-        grid-row: 4/5;
-    }
-
-    .twelve {
-        grid-column: 3/4;
-        grid-row: 4/5;
-    }
-
-    .thirteen {
-        grid-column: 1/2;
-        grid-row: 5/6;
-    }
-
-    .fourteen {
-        grid-column: 2/3;
-        grid-row: 5/6;
-    }
-
-    .fifteen {
-        grid-column: 3/4;
-        grid-row: 5/6;
-    }
-}
-
-/* Medium devices (landscape tablets, 768px and up) */
-@media only screen and (min-width: 768px) {
-    body {
-        font-size: 80%;
-    }
-
-    .base {
-        grid-template-columns: repeat(5, 20%);
-        grid-template-rows: repeat(3, 33%);
-    }
-
-    .one {
-        grid-column: 1/2;
-        grid-row: 1/2;
-    }
-
-    .two {
-        grid-column: 2/3;
-        grid-row: 1/2;
-    }
-
-    .three {
-        grid-column: 3/4;
-        grid-row: 1/2;
     }
 
     .four {
-        grid-column: 4/5;
-        grid-row: 1/2;
+        /* ten */
+        grid-column: 1/2;
+        grid-row: 4/5;
     }
 
     .five {
-        grid-column: 5/6;
-        grid-row: 1/2;
-    }
-
-    .six {
-        grid-column: 1/2;
-        grid-row: 2/3;
-    }
-
-    .seven {
+        /* eleven */
         grid-column: 2/3;
-        grid-row: 2/3;
-    }
-
-    .eight {
-        grid-column: 3/4;
-        grid-row: 2/3;
+        grid-row: 4/5;
     }
 
     .nine {
-        grid-column: 4/5;
-        grid-row: 2/3;
+        /* twelve */
+        grid-column: 3/4;
+        grid-row: 4/5;
     }
 
     .ten {
-        grid-column: 5/6;
-        grid-row: 2/3;
-    }
-
-    .eleven {
+        /* thirteen */
         grid-column: 1/2;
-        grid-row: 3/4;
-    }
-
-    .twelve {
-        grid-column: 2/3;
-        grid-row: 3/4;
-    }
-
-    .thirteen {
-        grid-column: 3/4;
-        grid-row: 3/4;
+        grid-row: 5/6;
     }
 
     .fourteen {
-        grid-column: 4/5;
-        grid-row: 3/4;
+        /* fourteen */
+        grid-column: 2/3;
+        grid-row: 5/6;
     }
 
     .fifteen {
-        grid-column: 5/6;
-        grid-row: 3/4;
+        /* fifteen */
+        grid-column: 3/4;
+        grid-row: 5/6;
     }
-}
-
-/* Large devices (laptops/desktops, 992px and up) */
-@media only screen and (min-width: 992px) {
-    body {
-        font-size: 90%;
-    }
-
-    .base p:hover {
-    font-size: x-large;
-}
 }
 
 /* Extra large devices (large laptops and desktops, 1200px and up) */
-@media only screen and (min-width: 1200px) {
+@media only screen and (min-width: 1000px) {
     body {
         font-size: 100%;
     }
+
+      .base, .base2 {
+        grid-template-rows: repeat(3, 33%);
+        grid-template-columns: repeat(5, 20%);
+    }
+
+     .statement1 {
+        /* one */
+        grid-row: 1/2;
+        grid-column: 1/2;  
+    }
+
+    .statement2 {
+        /* two */
+        grid-column: 2/3;
+        grid-row: 1/2;
+    }
+
+    .statement3 {
+        grid-column: 1/2;
+        grid-row: 2/3;
+    }
+
+    .statement4 {
+        grid-column: 2/3;
+        grid-row: 2/3;
+    }
+
+    .worksArrow div, .thirteen div {
+        transform: rotate(0deg);
+    }
+
+    .statement5 {
+        grid-column: 1/2;
+        grid-row: 3/4;
+    }
+
+    .statement6 {
+        grid-column: 2/3;
+        grid-row: 3/4;
+    }
+
+    .worksArrow {
+        grid-column: 3/4;
+        grid-row: 1/2;
+    }
+
+    .center {
+        grid-column: 3/4;
+        grid-row: 2/3;
+    }
+
+    .work1 {
+        grid-column: 4/5;
+        grid-row: 1/2;
+    }
+
+    .work2 {
+        grid-column: 5/6;
+        grid-row: 1/2;
+    }
+
+    .work3 {
+        grid-column: 4/5;
+        grid-row: 2/3;
+    }
+
+    .work4 {
+        grid-column: 5/6;
+        grid-row: 2/3;
+    }
+
+    .work5 {
+        grid-column: 4/5;
+        grid-row: 3/4;
+    }
+
+    .work6 {
+        grid-column: 5/6;
+        grid-row: 3/4;
+    }
+
 }

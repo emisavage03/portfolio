@@ -1,77 +1,14 @@
-// code with help from claude; optimizing variables and fixing hover initialization issue
-// https://claude.ai/share/739c600c-213f-424d-b398-1b32780e0ff7
+jQuery(function ($) {
 
+    const hoverPairs = [];
+    for (let i = 1; i <= 8; i++) {
+        hoverPairs.push({
+            thumbnail: `#thumbnail${i}`,
+            project: `#title${i}`
+        });
+    }
 
-jQuery(document).ready(function ($) {
-    // Define hover pairs
-    const hoverPairs = [
-        { row: '#zaprow', div: '#zapgraphics' },
-        { row: '#strudelwsrow', div: '#strudelws' },
-        { row: '#lampshowrow', div: '#lampshowimg' },
-        { row: '#heavytrafficrow', div: '#heavytrafficimg' },
-        { row: '#mymotherschildrow', div: '#mmcgif' },
-        { row: '#springfestrow', div: '#springfestgif' },
-        { row: '#diszapsterrow', div: '#diszapsterimg' },
-        { row: '#fuguerow', div: '#fuguegif' },
-        { row: '#fishmusicrow', div: '#fishmusicimg' },
-        { row: '#sheddingrow', div: '#sheddingimg' },
-        { row: '#pinterestrow', div: '#pinterestartgif' }
-    ];
-
-    // Initially hide all images
     hoverPairs.forEach(function (pair) {
-        $(pair.div).hide().addClass('invisible');
-    });
-
-    // Attach explicit mouseenter/mouseleave handlers
-    hoverPairs.forEach(function (pair) {
-        $(pair.row)
-            .on('mouseenter', function () {
-                $(pair.div).removeClass('invisible').show();
-            })
-            .on('mouseleave', function () {
-                $(pair.div).addClass('invisible').hide();
-            });
-    });
-
-    const hoverPairs2 = [
-        { context: '.context1', content: '.content1' },
-        { context: '.context2', content: '.content2' },
-        { context: '.context3', content: '.content3' },
-        { context: '.context4', content: '.content4' },
-    ]
-
-    hoverPairs2.forEach(function (pair) {
-        $(pair.content)
-            .on('mouseenter', function () {
-                $(pair.context).addClass('look');
-            })
-            .on('mouseleave', function () {
-                $(pair.context).removeClass('look');
-            })
-
-        $(pair.context)
-            .on('mouseenter', function () {
-                $(pair.content).addClass('look');
-            })
-            .on('mouseleave', function () {
-                $(pair.content).removeClass('look');
-            })
-
-    });
-
-    const hoverPairs3 = [
-            { thumbnail: '#thumbnail1', project: '#title1' },
-            { thumbnail: '#thumbnail2', project: '#title2' },
-            { thumbnail: '#thumbnail3', project: '#title3' },
-            { thumbnail: '#thumbnail4', project: '#title4' },
-            { thumbnail: '#thumbnail5', project: '#title5' },
-            { thumbnail: '#thumbnail6', project: '#title6' },
-            { thumbnail: '#thumbnail7', project: '#title7' },
-            { thumbnail: '#thumbnail8', project: '#title8' }
-        ];
-
-    hoverPairs3.forEach(function (pair) {
         $(pair.thumbnail)
             .on('mouseenter', function () {
                 $(pair.project).hide();
@@ -82,20 +19,66 @@ jQuery(document).ready(function ($) {
 
 
 
-
     });
 
 
-    const about = '.two, .four, .six, .ten, .twelve, .fourteen';
-$("h1").hover(
-    function () {
-        $(".base p").addClass('aboutHover');
-        $(this).addClass("look");
-    },
-    function () {
-        $(".base p").removeClass('aboutHover');
-        $(this).removeClass("look");
+
+  
+
+    $(".aboutArrow h3, .base2 h1")
+        .on("mouseenter", function () {
+            $(".statement p").addClass('aboutHover');
+            $(".base2 img").addClass('look');
+        })
+        .on("mouseleave", function () {
+            $(".statement p").removeClass('aboutHover');
+            $(".base2 img").removeClass('look');
+        }
+        );
+
+            $(".worksArrow h3, .base2 h1")
+        .on("mouseenter", function () {
+            $("h2").addClass('look');
+        })
+        .on("mouseleave", function () {
+            $("h2").removeClass('look');
+        }
+        );
+
+    const gradientColors = [
+        'var(--accent)',
+        'var(--myGreen)',
+        'var(--myOrange)',
+        'var(--myYellow)',
+        'var(--myPurple)',
+        'var(--myBlue)'
+    ]
+
+    const MAX_PAIRS = gradientColors.length;
+
+    function shuffle(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
     }
-);
+
+    const shuffled = shuffle(gradientColors);
+    const count = Math.min(MAX_PAIRS, shuffled.length);
+
+    const pairs = [];
+    for (let i = 0; i < count; i++) {
+        pairs.push([shuffled[i], shuffled[(i + 2) % shuffled.length]]);
+    }
+
+    $('.gradient').each(function (i) {
+        const [innerColor, outerColor] = pairs[i % pairs.length];
+        $(this).css({
+            '--innerGrad': innerColor,
+            '--outerGrad': outerColor
+        });
+    });
 
 });
