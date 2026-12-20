@@ -82,7 +82,7 @@ nav h1 {
 
 .base {
     display: grid;
-      height: calc(100vh - 16px);
+    height: calc(100vh - 16px);
     /* border: 2px dashed violet; */
 }
 
