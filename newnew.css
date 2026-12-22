@@ -8,23 +8,19 @@
 
 :root {
     --accent: #ff1f8f;
-    --myOrange: #ff9c33;
-    --myYellow: #fff457;
-    --myGreen: #b6ff24;
-    --myBlue: #00b7ff;
-    --myPurple: #9385FF;
 }
 
 ::selection {
     background-color: none;
-    color: deeppink;
+    color: var(--accent);
 }
 
 canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    opacity: 0.5;
+    position: absolute;
+    top: 50vh;
+    left: 50vw;
+    /* opacity: 0.5; */
+    transform: translate(-50%, -50%);
     z-index: -1;
 }
 
@@ -62,7 +58,8 @@ p a:hover,
     color: white;
 }
 
-.base, .container {
+.base,
+.container {
     position: absolute;
     top: 0;
     left: 0;
@@ -131,6 +128,7 @@ p a:hover,
 .center {
     display: flex;
     flex-direction: column;
+    /* border: 2px solid red; */
 }
 
 .center div,
@@ -171,10 +169,11 @@ p a:hover,
     gap: 10px;
 }
 
-.container .center *, .container p a {
+.container .center *,
+.container p a {
     /* min-width: calc(100vw*1/6); */
     max-width: fit-content;
-    padding: 0px; 
+    padding: 0px;
     transition: all 0s;
 }
 
@@ -209,7 +208,7 @@ p a:hover,
 }
 
 .media1,
-.description1, 
+.description1,
 .mediaArrow {
     grid-row: 1/2;
 }
@@ -225,27 +224,32 @@ p a:hover,
     grid-row: 3/4;
 }
 
-#descriptionArrow, #mediaArrow {
+#descriptionArrow,
+#mediaArrow {
     grid-column: 2/3;
 }
 
-#descriptionArrow h3, #mediaArrow h3 {
+#descriptionArrow h3,
+#mediaArrow h3 {
     font-size: x-large;
 }
 
-#descriptionArrow h3:hover, #mediaArrow h3:hover {
+#descriptionArrow h3:hover,
+#mediaArrow h3:hover {
     font-size: xx-large;
 }
 
-.description p:hover, .hoverClass {
+.description p:hover,
+.hoverClass {
     font-size: x-large;
     width: 90%;
     line-height: 110%;
-    
+
     cursor: help;
 }
 
-.mediaHover, .media div:hover {
+.mediaHover,
+.media div:hover {
     scale: 1.2;
 }
 
