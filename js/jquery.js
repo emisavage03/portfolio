@@ -16,14 +16,7 @@ jQuery(function ($) {
             .on('mouseleave', function () {
                 $(pair.project).show();
             });
-
-
-
     });
-
-
-
-  
 
     $(".aboutArrow h3, .base2 h1")
         .on("mouseenter", function () {
@@ -36,7 +29,7 @@ jQuery(function ($) {
         }
         );
 
-            $(".worksArrow h3, .base2 h1")
+    $(".worksArrow h3, .base2 h1")
         .on("mouseenter", function () {
             $("h2").addClass('look');
         })
@@ -45,40 +38,23 @@ jQuery(function ($) {
         }
         );
 
-    const gradientColors = [
-        'var(--accent)',
-        'var(--myGreen)',
-        'var(--myOrange)',
-        'var(--myYellow)',
-        'var(--myPurple)',
-        'var(--myBlue)'
-    ]
+    $("#descriptionArrow h3")
+        .on("mouseenter", function () {
+            $(".description p").addClass('hoverClass');
+        })
+        .on("mouseleave", function () {
+            $(".description p").removeClass('hoverClass')
+        })
 
-    const MAX_PAIRS = gradientColors.length;
+    $("#mediaArrow h3")
+    .on("mouseenter", function() {
+        $(".media div").addClass('mediaHover')
+    })
+    .on("mouseleave", function() {
+        $(".media").removeClass('mediaHover')
+    })
 
-    function shuffle(array) {
-        const a = array.slice();
-        for (let i = a.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [a[i], a[j]] = [a[j], a[i]];
-        }
-        return a;
-    }
 
-    const shuffled = shuffle(gradientColors);
-    const count = Math.min(MAX_PAIRS, shuffled.length);
 
-    const pairs = [];
-    for (let i = 0; i < count; i++) {
-        pairs.push([shuffled[i], shuffled[(i + 2) % shuffled.length]]);
-    }
-
-    $('.gradient').each(function (i) {
-        const [innerColor, outerColor] = pairs[i % pairs.length];
-        $(this).css({
-            '--innerGrad': innerColor,
-            '--outerGrad': outerColor
-        });
-    });
 
 });

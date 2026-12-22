@@ -3,93 +3,84 @@
 
 <head>
   <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.js"></script>
-  <link rel="stylesheet" type="text/css" href="newstyle.css">
+  <link rel="stylesheet" type="text/css" href="newnew.css">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="assets/site/favicon.png" type="image/png">
-  <script src="js/gradient.js"></script>
-
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="js/jquery.js"></script>
-
   <title>Emi Savage Portfolio</title>
 </head>
 
 <body>
-  <nav>
-    <div style="font-weight: bold;"><a href="index.html">
-        <h1>Portfolio of Emi Savage</h1>
-      </a></div>
-    <div id="click" class="pulseAnim">
-      <p>⋆⭒˚.⋆ Background dots are&nbsp;<mark class="show">off.</mark><mark class="hide"
-          style="color:var(--accent)">on!</mark> Click anywhere! ✶⋆.˚</p>
+
+  <div class="container">
+
+    <div class="center">
+      <h1>Strudel Projects</h1>
+      <h2>(2025-2026)</h2>
+      <h3><a href="index.html">Portfolio of Emi Savage</a></h3>
     </div>
-    <div>
-      <p>
-        <a href="https://www.instagram.com/emi_savage/" target="_blank">my instagram</a>, <a
-          href="http://linkedin.com/in/emi-savage-08599a321/" target="_blank">my linkedin</a>,
-        <a href="mailto:emisavage03@gmail.com" target="_blank">emisavage03@gmail.com</a>
+
+    <div id="descriptionArrow">
+      <h3 style="text-align: center">
+        <div>&leftarrow;</div> Project Description
+      </h3>
+    </div>
+
+    <div class="description description1">
+      <p>Collected here are a handful of projects I created in <a href="https://strudel.cc/workshop/getting-started/"
+          target="_blank">Strudel</a>, a live coding language for musical compositions. I often use Strudel in
+        conjunction with <a href="touchdesigner.html">TouchDesigner</a> and <a href="p5js.html">p5.js</a> to explore its
+        cross-platform capabilities.
+
       </p>
     </div>
-  </nav>
-
-  <div class="container3" style="margin-bottom: 0px;">
-    <div class="info3 title">
-      <h2>Strudel Projects</h2>
-      <h3>(2026)</h3>
+    <div class="description description2">
+      <p>While prototyping for <a href="fugue.html">Fugue for a Specimen</a>, I vibecoded a Talk-It-inspired
+        text-to-speech system for Strudel, available on <a href="https://github.com/emisavage03/strudel-talkit"
+          target="_blank">my GitHub</a>. I also prototyped an <a href="https://emisavage03.github.io/iml404/"
+          target="_blank">HTML interface</a> for a customizable Strudel piece with an accompanying TouchDesigner
+        visualizer.
+      </p>
     </div>
-    <div class="info3"
-      style="background: no-repeat center radial-gradient(circle at center, var(--accent) 15%, var(--myPurple), rgba(255, 255, 255, 0) 50%);">
-      <p><a href="https://strudel.cc/workshop/getting-started/" target="_blank">Strudel</a> is a creative coding
-        language for composing music programmatically in real time.</p>
+    <div class="description description3">
+      <p>
+        In Spring 2026, I also led a workshop with <a href="https://www.instagram.com/p/DUj5XQ1kfOw/"
+          target="_blank">ZAP USC</a>, a media arts student organization, to teach my peers Strudel through a
+        follow-along livecoding demonstration.
+      </p>
     </div>
-    <div class="info3"
-      style="background: no-repeat center radial-gradient(circle at center, var(--myYellow) 15%, var(--myGreen), rgba(255, 255, 255, 0) 50%);">
-      <p>I am especially interested in finding ways to integrate Strudel with <a
-          href="touchdesigner.html">TouchDesigner</a> for audioreactive visuals and interactive control.</p>
-    </div>
-    <div class="info3 context1"
-      style="background: no-repeat center radial-gradient(circle at center,  var(--myBlue) 15%, var(--accent), rgba(255, 255, 255, 0) 50%);">
-      <p>In May 2026, I built a <a href="https://emisavage03.github.io/iml404/" target="_blank">website</a> to test DOM
-        controls for Strudel and connected it with a visualizer in TouchDesigner. See documentation video below.</p>
-    </div>
-    <div class="info3 context2"
-      style="background: no-repeat center radial-gradient(circle at center, var(--myOrange) 15%, var(--myYellow), rgba(255, 255, 255, 0) 50%);">
-      <p>In February 2026, I led a creative coding workshop for <a href="https://www.instagram.com/zap.sc/">ZAP USC</a>
-        to teach the basics of live coding in Strudel.</p>
-    </div>
-    <div class="info3 context3"
-      style="background: no-repeat center radial-gradient(circle at center, var(--myPurple) 10%, var(--myOrange), rgba(255, 255, 255, 0) 50%);">
-      <p>In January 2026, I composed a few works meditating on the sensory experience of the USC campus.</p>
-    </div>
-  </div>
 
 
-  <div class="container4">
-    <!-- <div class="info3 title"><h2>TOUCHDESIGNER PROJECTS</h2></div> -->
-    <div class="info4">
-      <video class="highlight content1" style="background-color:black" controls controlsList="play nodownload">
-        <source src="assets/projects/404Proj2Documentation.mp4">
-      </video>
+    <div id="mediaArrow">
+      <h3 style="text-align: center">
+        <div>&rightarrow;</div> Project Media
+      </h3>
     </div>
-    <div class="info4">
-      <video class="highlight content2" style="background-color:black" controls controlsList="play nodownload">
-        <source src="assets/projects/ZAPstrudelWorkshop.MP4">
-        </video>
+    <div class="media media1">
+      <div>
+        <video src="assets/projects/StrudelTalkItDocumentation.mp4" muted loop autoplay playsinline controls
+          disablepictureinpicture></video>
+        <p>Documentation of my Strudel Talk-It TTS project</p>
+      </div>
     </div>
-    <div class="info4 content2">
-      <img class="highlight" src="assets/highlights/strudelworkshop.gif">
+    <div class="media media2">
+      <div><video src="assets/projects/404Proj2Documentation.mp4" muted loop autoplay playsinline controls
+          disablepictureinpicture></video>
+        <p>Process video for Where it Hurts</p>
+      </div>
     </div>
-    <div class="info4">
-      <video class="highlight content3" style="background-color:black" controls controlsList="play nodownload">
-        <source src="assets/projects/sensoryDesignStrudel1.mp4">
-    </div>
-    <div class="info4">
-      <video class="highlight content3" style="background-color:black" controls controlsList="play nodownload">
-        <source src="assets/projects/sensoryDesignStrudel2.mp4">
+    <div class="media media3">
+      <div>
+        <video src="assets/projects/ZAPstrudelWorkshop.MP4" muted loop autoplay playsinline controls
+          disablepictureinpicture></video>
+        <p>Promo video for my Strudel workshop</p>
+      </div>
     </div>
   </div>
 
 </body>
+
 
 </html>

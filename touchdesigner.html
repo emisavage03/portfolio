@@ -3,84 +3,75 @@
 
 <head>
   <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.js"></script>
-  <link rel="stylesheet" type="text/css" href="newstyle.css">
+  <link rel="stylesheet" type="text/css" href="newnew.css">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="assets/site/favicon.png" type="image/png">
-  <script src="js/gradient.js"></script>
-
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="js/jquery.js"></script>
-
-  <title>Emi Savage: TouchDesigner Projects</title>
+  <title>Emi Savage Portfolio</title>
 </head>
 
 <body>
-  <nav>
-    <div style="font-weight: bold;"><a href="index.html">
-        <h1>Portfolio of Emi Savage</h1>
-      </a></div>
-    <div id="click" class="pulseAnim">
-      <p>⋆⭒˚.⋆ Background dots are&nbsp;<mark class="show">off.</mark><mark class="hide"
-          style="color:var(--accent)">on!</mark> Click anywhere! ✶⋆.˚</p>
+
+  <div class="container">
+
+    <div class="center">
+      <h1>TouchDesigner Projects</h1>
+      <h2>(2025-2026)</h2>
+      <h3><a href="index.html">Portfolio of Emi Savage</a></h3>
     </div>
-    <div>
-      <p>
-        <a href="https://www.instagram.com/emi_savage/" target="_blank">my instagram</a>, <a
-          href="http://linkedin.com/in/emi-savage-08599a321/" target="_blank">my linkedin</a>,
-        <a href="mailto:emisavage03@gmail.com" target="_blank">emisavage03@gmail.com</a>
+
+    <div id="descriptionArrow">
+      <h3 style="text-align: center">
+        <div>&leftarrow;</div> Project Description
+      </h3>
+    </div>
+
+    <div class="description description1">
+      <p>Collected here are a handful of projects I created in <a href="https://derivative.ca"
+          target="_blank">TouchDesigner</a>, a node-based programming application for building audiovisual systems with
+        realtime interactivity. I often explore it in conjunction with <a href="strudel.html">Strudel</a>, a music coding language.
+
       </p>
     </div>
-  </nav>
+    <div class="description description2">
+      <p> In March 2026, I performed as a first-time VJ for <a href="https://www.instagram.com/warbler_ensemble/"
+          target="_blank">Warbler Ensemble</a>, which entailed building an audioreactive visualizer and managing it live
+        during their show. I also created the motion graphic for the event in TouchDesigner.
+      </p>
+    </div>
+    <div class="description description3">
+      <p>
+       In 2025, I built a soundscape of the Los Angeles urban environment from field recordings and object-detection driven musical triggers using live traffic camera data. The full performance is available on <a href="https://www.instagram.com/p/DRfJneUj2R_/" target="_blank">my Instagram</a>.
+      </p>
+    </div>
 
-  <div class="container3" style="margin-bottom: 0px;">
-    <div class="info3 title">
-      <h2>TouchDesigner Projects</h2>
-      <h3>(2025-2026)</h3>
+
+    <div id="mediaArrow">
+      <h3 style="text-align: center">
+        <div>&rightarrow;</div> Project Media
+      </h3>
     </div>
-    <div class="info3"
-      style="background: no-repeat center radial-gradient(circle at center, var(--myGreen) 15%, var(--accent), rgba(255, 255, 255, 0) 50%);">
-      <p><a href="https://derivative.ca" target="_blank">TouchDesigner</a> is a node-based creative coding platform for
-        building real-time interactive multimedia projects.</p>
+    <div class="media media1">
+      <div><img src="assets/highlights/coaxialPoster.gif">
+        <p>Motion graphic made in TouchDesigner</p>
+      </div>
     </div>
-    <div class="info3"
-      style="background: no-repeat center radial-gradient(circle at center, var(--myYellow) 15%, var(--myGreen), rgba(255, 255, 255, 0) 50%);">
-      <p>I use TouchDesigner to create audioreactive visualizers and procedural motion design.</p>
+    <div class="media media2">
+      <div><img src="assets/projects/WarblerEnsemblePerformance.JPG">
+        <p>VJing live with Warbler Ensemble</p>
+      </div>
     </div>
-    <div class="info3 context1"
-      style="background: no-repeat center radial-gradient(circle at center, var(--myBlue) 10%, var(--myPurple), rgba(255, 255, 255, 0) 50%);">
-      <p>In March 2026, I VJed for <a href="https://www.instagram.com/warbler_ensemble/" target="_blank">Warbler
-          Ensemble</a> at <a href="https://coaxialarts.org/about/" target="_blank">Coaxial Arts Foundation</a>. Graphic
-        and audioreactive visualizer were created in TouchDesigner.</p>
-    </div>
-    <div class="info3 context2"
-      style="background: no-repeat center radial-gradient(circle at center,  var(--myOrange) 20%, var(--myBlue), rgba(255, 255, 255, 0) 50%);">
-      <p>In December 2025, I used TouchDesigner to build a soundscape of Los Angeles from field recordings and a virtual
-        MIDI controlled by live traffic cam data.</p>
-    </div>
-    <div class="info3"
-      style="background: no-repeat center radial-gradient(circle at center, var(--myPurple) 15%, var(--myYellow), rgba(255, 255, 255, 0) 50%);">
-      <p>I also frequently use TouchDesigner in conjunction with <a href="strudel.html">Strudel</a>, combining
-        procedural visuals with programmatic music.</p>
+    <div class="media media3">
+      <div><video src="assets/projects/soundProjectHeavyTraffic.mp4" muted loop autoplay playsinline controls
+          disablepictureinpicture></video>
+        <p>Los Angeles soundscape with TouchDesigner</p>
+      </div>
     </div>
   </div>
-
-
-  <div class="container4">
-    <div class="info4">
-      <img class="highlight content1" src="assets/highlights/coaxialPoster.gif">
-    </div>
-    <div class="info4">
-      <img class="highlight content1" src="assets/projects/WarblerEnsemblePerformance.JPG">
-    </div>
-    <div class="info4">
-      <video class="highlight content2" style="background-color:black" controls controlsList="play nodownload">
-        <source src="assets/projects/soundProjectHeavyTraffic.mp4">
-      </video>
-    </div>
-  </div>
-
 
 </body>
+
 
 </html>

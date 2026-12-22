@@ -38,7 +38,9 @@ body {
     /* border: 3px solid orangered; */
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-weight: 300;
 }
 
@@ -48,40 +50,30 @@ a {
 }
 
 p {
-    margin: 0px;
-    padding: 10%;
-    width: 50%;
-    height: 75%;
     text-align: justify;
     transition: all 1s ease;
     line-height: 95%;
     font-size: medium;
 }
 
-p a:hover, .center a:hover {
-background-color: var(--accent);
-color: white;
+p a:hover,
+.center a:hover {
+    background-color: var(--accent);
+    color: white;
 }
 
-
-nav {
-    display: flex;
-    position: relative;
-    justify-content: space-between;
-    padding: 5px;
-    height: 50px;
-    align-items: baseline;
-    /* border: 3px dotted pink; */
-}
-
-nav h1 {
-    margin: 0px;
+.base, .container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    height: 100vh;
+    width: 100vw;
 }
 
 /* ------------ home page ------------  */
 
 .base {
-    display: grid;
     height: calc(100vh - 16px);
     /* border: 2px dashed violet; */
 }
@@ -102,24 +94,22 @@ nav h1 {
     transition: all 1s ease;
 }
 
+.base p {
+    margin: 0px;
+    padding: 10%;
+    width: 50%;
+    height: 75%;
+}
 
-.base p:hover, .base .aboutHover, .base h3 {
+.base p:hover,
+.base .aboutHover,
+.base h3 {
     font-size: x-large;
     width: 90%;
     line-height: 110%;
     transition: all 1s ease;
     cursor: help;
 }
-
-/* .base .gradient {
-   background: radial-gradient(circle 150px at center in oklab, var(--innerGrad) 10%, var(--outerGrad), transparent 65%);
-  
-}
-
-.base2 .gradient {
-   background: radial-gradient(circle at center in oklab, var(--innerGrad) 10%, var(--outerGrad), transparent 60%);
-  
-} */
 
 .base .highlight {
     display: grid;
@@ -143,7 +133,8 @@ nav h1 {
     flex-direction: column;
 }
 
-.center div, .center h1 {
+.center div,
+.center h1 {
     align-self: center;
     width: min-content;
     line-height: 1.2;
@@ -155,6 +146,108 @@ nav h1 {
 }
 
 
+/* ------------ works page ------------  */
+
+.container {
+    /* border: 2px dashed violet; */
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+
+}
+
+.container * {
+    /* border: 2px solid lightgreen; */
+    justify-items: center;
+    align-content: center;
+    place-items: center;
+    place-content: center;
+    text-wrap: balance;
+    margin: 0px;
+    transition: all 1s ease;
+}
+
+.container .center {
+    grid-column: 2/3;
+    gap: 10px;
+}
+
+.container .center *, .container p a {
+    /* min-width: calc(100vw*1/6); */
+    max-width: fit-content;
+    padding: 0px; 
+    transition: all 0s;
+}
+
+.center h2 {
+    font-size: large;
+    margin-bottom: 10px;
+}
+
+.media {
+    grid-column: 3/4;
+}
+
+.media div {
+    display: grid;
+    justify-content: center;
+}
+
+.container video,
+.container img {
+    max-width: 20vw;
+    max-height: 20vh;
+    padding-bottom: 10px;
+}
+
+.description {
+    grid-column: 1/2;
+
+}
+
+.description * {
+    max-width: 20vw;
+}
+
+.media1,
+.description1, 
+.mediaArrow {
+    grid-row: 1/2;
+}
+
+.media2,
+.description2 {
+    grid-row: 2/3;
+}
+
+.media3,
+.description3,
+#descriptionArrow {
+    grid-row: 3/4;
+}
+
+#descriptionArrow, #mediaArrow {
+    grid-column: 2/3;
+}
+
+#descriptionArrow h3, #mediaArrow h3 {
+    font-size: x-large;
+}
+
+#descriptionArrow h3:hover, #mediaArrow h3:hover {
+    font-size: xx-large;
+}
+
+.description p:hover, .hoverClass {
+    font-size: x-large;
+    width: 90%;
+    line-height: 110%;
+    
+    cursor: help;
+}
+
+.mediaHover, .media div:hover {
+    scale: 1.2;
+}
 
 /* small breakpoint */
 @media only screen and (max-width: 999px) {
@@ -163,12 +256,15 @@ nav h1 {
         max-width: 28vw;
     }
 
-    .base, .base2 {
+    .base,
+    .base2 {
         grid-template-columns: repeat(3, 33%);
         grid-template-rows: repeat(5, 20%);
     }
 
-    .base p:hover, .base2 p:hover, .base .aboutHover {
+    .base p:hover,
+    .base2 p:hover,
+    .base .aboutHover {
         font-size: large;
     }
 
@@ -176,7 +272,7 @@ nav h1 {
     .one {
         /* one */
         grid-column: 1/2;
-        grid-row: 1/2;  
+        grid-row: 1/2;
     }
 
     .two {
@@ -215,7 +311,8 @@ nav h1 {
         grid-row: 3/4;
     }
 
-    .thirteen div, .three div {
+    .thirteen div,
+    .three div {
         transform: rotate(90deg);
     }
 
@@ -267,21 +364,22 @@ nav h1 {
     }
 }
 
-/* Extra large devices (large laptops and desktops, 1200px and up) */
+/* large breakpoint */
 @media only screen and (min-width: 1000px) {
     body {
         font-size: 100%;
     }
 
-      .base, .base2 {
+    .base,
+    .base2 {
         grid-template-rows: repeat(3, 33%);
         grid-template-columns: repeat(5, 20%);
     }
 
-     .statement1 {
+    .statement1 {
         /* one */
         grid-row: 1/2;
-        grid-column: 1/2;  
+        grid-column: 1/2;
     }
 
     .statement2 {
@@ -300,7 +398,8 @@ nav h1 {
         grid-row: 2/3;
     }
 
-    .worksArrow div, .thirteen div {
+    .worksArrow div,
+    .thirteen div {
         transform: rotate(0deg);
     }
 
